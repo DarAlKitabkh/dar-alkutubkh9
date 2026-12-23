@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>دار الكتب KH – مركز القيادة</title>
+<meta name="claude:search" content="لوحة تحكم لشركة نشر كتب يديرها فريق من 80 عامل ذكاء اصطناعي. فيها داشبورد المبيعات والمتابعين، تشغيل وإيقاف الأوتوبايلوت، زر إيقاف طارئ، الأقسام التسعة، وسجل تعليمات للفرق. تشبه لوحة قيادة أو CRM بسيط.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;--bg:#090914;--panel:#121321;--panel2:#17182a;--tx:#f4f2ff;--mu:#9b9bb4;--ac:#8950ed;--ac2:#b18aff;--ok:#5ed6a0;--bad:#ff647c;--bd:#28283d;--gold:#f5a623;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 0%,#211544 0,transparent 34%),var(--bg);color:var(--tx);font-family:Tahoma,"Segoe UI",system-ui,sans-serif;line-height:1.6;padding:28px 30px 40px 270px;max-width:none}
+.sidebar{position:fixed;inset:0 auto 0 0;width:238px;padding:26px 16px;background:#0d0d19;border-right:1px solid #24243a;z-index:10;display:flex;flex-direction:column;gap:18px}.brand{display:flex;align-items:center;gap:10px;padding:2px 8px 22px;border-bottom:1px solid var(--bd);font-size:18px;font-weight:800}.brandmark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#7040df,#b47cff);font-size:19px}.nav{display:grid;gap:6px}.nav a{color:#b8b7ca;text-decoration:none;padding:10px 12px;border-radius:10px;font-size:14px}.nav a:first-child,.nav a:hover{background:linear-gradient(100deg,#6f3bd0,#9560ed);color:white}.side-note{margin-top:auto;border:1px solid var(--bd);border-radius:14px;padding:14px;background:linear-gradient(145deg,#1a1530,#111220)}.side-note b{display:block;margin-bottom:5px}.side-note span{font-size:12px;color:var(--mu)}
+main{max-width:1440px;margin:0 auto}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:24px}.topbar .sub{margin-top:3px}.top-actions{display:flex;align-items:center;gap:9px}.top-pill{border:1px solid var(--bd);background:#111221;color:#c8c6d8;border-radius:10px;padding:9px 12px;font-size:12px}
+h1{font-size:25px;line-height:1.35;margin:0;font-weight:800;letter-spacing:-.3px}h2{font-size:16px;margin:26px 0 10px;color:#ded9f5;font-weight:700;display:flex;align-items:center;gap:9px}h2:before{content:"";width:4px;height:17px;border-radius:5px;background:linear-gradient(#b48aff,#7543dd)}.sub{color:var(--mu);font-size:12px}.card{background:linear-gradient(145deg,#151625,#11121e);border:1px solid var(--bd);border-radius:15px;padding:17px;box-shadow:0 10px 28px #0002}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}.status{font-weight:bold;font-size:15px}.on{color:var(--ok)}.off{color:var(--mu)}.stop{color:var(--bad)}
+button{font:inherit;border:0;border-radius:10px;padding:10px 14px;cursor:pointer;background:linear-gradient(110deg,#7440d6,#a16af2);color:#fff;font-weight:600;transition:filter .15s,transform .15s}button:hover{filter:brightness(1.12)}button:active{transform:scale(.98)}button.sec{background:#1a1b2d;color:#dedcf0;border:1px solid #34344e}button.danger{background:linear-gradient(110deg,#b52d55,#f05272)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.k{font-size:12px;color:#aaa8c2;background:#18192a;border:1px solid #292941;border-radius:12px;padding:13px;min-width:0}.k:before{content:"✦";display:grid;place-items:center;width:28px;height:28px;margin-bottom:8px;border-radius:8px;background:#38245d;color:#c6a6ff}.k input{display:block;width:100%;font:inherit;font-size:21px;font-weight:800;background:transparent;color:var(--tx);border:0;border-bottom:1px dashed #41405c;padding:5px 0 2px;outline:none}.k input:focus{border-color:var(--ac2)}
+.dep{display:flex;justify-content:space-between;gap:8px;padding:12px 0;border-bottom:1px solid var(--bd);font-size:14px}.dep:last-child{border:0}.dep b{color:#b88aff}.dep small{color:var(--mu);display:block}select,textarea{width:100%;font:inherit;background:#10111e;color:var(--tx);border:1px solid #34344e;border-radius:10px;padding:11px;margin-bottom:8px}textarea{resize:vertical;min-height:88px}.log{padding:12px 0;border-bottom:1px solid var(--bd);font-size:14px}.log:last-child{border-bottom:0}.log small{color:var(--mu)}.note{font-size:12px;color:var(--mu);margin-top:22px;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:#11121e}
+#hist table{color:var(--tx)}#hist td{padding:9px 6px}#libc [data-tab]{margin:2px}#prof input{background:#10111e!important;color:var(--tx)!important;border-color:#34344e!important}#prof .dep{align-items:center}#txt{margin-top:2px}#send{min-height:44px}
+@media(min-width:1100px){main>h2:nth-of-type(3),main>h2:nth-of-type(4){display:inline-flex;width:calc(50% - 7px)}main>h2:nth-of-type(3)+.card,main>h2:nth-of-type(4)+.card{display:inline-block;vertical-align:top;width:calc(50% - 7px);min-height:160px}main>h2:nth-of-type(3)+.card{margin-right:10px}}
+@media(max-width:900px){body{padding:20px 18px 30px 220px}.sidebar{width:196px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){body{padding:18px 12px 90px}.sidebar{inset:auto 0 0 0;width:100%;height:66px;padding:6px 8px;background:#0d0d19ed;border-right:0;border-top:1px solid var(--bd);backdrop-filter:blur(16px)}.brand,.side-note{display:none}.nav{display:flex;justify-content:space-around;gap:3px;overflow-x:auto}.nav a{flex:1;text-align:center;white-space:nowrap;padding:9px 7px;font-size:11px}.nav a:nth-child(n+5){display:none}.topbar{align-items:flex-start;flex-direction:column;margin-bottom:16px}.top-actions{width:100%}.top-pill{flex:1;text-align:center}h1{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.k{padding:10px}.k input{font-size:18px}.card{padding:13px;border-radius:13px}h2{margin-top:22px}main>h2:nth-of-type(3),main>h2:nth-of-type(4){display:flex;width:auto}main>h2:nth-of-type(3)+.card,main>h2:nth-of-type(4)+.card{display:block;width:auto;min-height:0;margin-right:0}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<aside class="sidebar"><div class="brand"><span class="brandmark">KH</span><span>دار الكتب KH</span></div><nav class="nav"><a href="#dashboard">▦ لوحة القيادة</a><a href="#control">◉ التحكم</a><a href="#history">▥ سجل الأرقام</a><a href="#profile">♧ ذاكرة الشركة</a><a href="#library">▤ المكتبة</a><a href="#departments">♙ الأقسام</a><a href="#instructions">✎ التعليمات</a></nav><div class="side-note"><b>مركز القيادة</b><span>80 دوراً ذكياً · 9 أقسام<br>إدارة ومتابعة من مكان واحد</span></div></aside><main>
+<header class="topbar"><div><h1>صباح الخير، مرحباً بك في دار الكتب KH</h1><div class="sub">مركز القيادة · متابعة فرق النشر والمهام اليوم</div></div><div class="top-actions"><span class="top-pill">80 دوراً ذكياً</span><span class="top-pill">9 أقسام</span></div></header>
+
+<h2 id="control">التحكم</h2>
+<div class="card">
+  <div class="row"><div>Autopilot: <span id="ap" class="status"></span></div><button id="apb" class="sec"></button></div>
+  <div class="sub" id="aphint" style="margin:8px 0 12px"></div>
+  <button class="danger" id="es" style="width:100%">⛔ إيقاف طارئ (Emergency Stop)</button>
+  <div class="sub" style="margin-top:8px">تغيير الأسعار يحتاج موافقتك دايما، حتى والأوتوبايلوت شغال.</div>
+</div>
+
+<h2 id="dashboard">الداشبورد</h2>
+<div class="card"><div class="grid" id="kpi"></div>
+<div class="sub" style="margin-top:10px">كتب الأرقام بيدك، تتحفظ في الهاتف.</div></div>
+
+<h2 id="history">سجل الأرقام</h2>
+<div class="card" id="hist"><div class="sub">جاري التحميل…</div></div>
+
+<h2 id="profile">ذاكرة الشركة</h2>
+<div class="card" id="prof"></div>
+
+<h2 id="library">المكتبة</h2>
+<div class="card" id="libc">
+  <div class="row" style="justify-content:flex-start;margin-bottom:10px">
+    <button class="sec" data-tab="video">🎬 فيديوهات</button><button class="sec" data-tab="image">🖼 صور</button><button class="sec" data-tab="book">📖 كتب</button>
+  </div>
+  <div id="lib"><div class="sub">جاري التحميل…</div></div>
+  <div id="up" style="margin-top:12px"></div>
+</div>
+
+<h2 id="departments">الأقسام</h2>
+<div class="card" id="deps"></div>
+
+<h2 id="instructions">تعليمات للمدير التنفيذي</h2>
+<div class="card">
+    <textarea id="txt" rows="3" placeholder="اكتب تعليمتك للمدير التنفيذي، وهو يوزعها على الموظفين المناسبين…"></textarea>
+  <button id="send" style="width:100%">أضف التعليمة</button>
+  <div id="log"></div>
+</div>
+<div class="note">هذا التطبيق لوحة تنظيم وتسجيل. التنفيذ الفعلي (نشر، ردود) يتم داخل المحادثة مع Claude عبر الأدوات المربوطة.</div>
+
+<script>
+var DEPS=[["القيادة",2,"المدير العام، مراقبة الجودة"],["الكتابة والتحرير",12,"محررون، كتّاب وصف، سيناريو ريلز، مصححون"],["التصميم والإنتاج",10,"أغلفة، تصاميم سوشيال، تنسيق الكتب"],["الفيديو والصوت",12,"مونتاج، فيديو طويل، صوت، بث مباشر"],["التسويق والسوشيال",14,"محللو ترند، ناشرون، مجتمع، إعلانات"],["المبيعات وأمازون",12,"KDP، تقييمات ومرتجعات، مخزون، بيع مباشر"],["التقنية والأتمتة",8,"أتمتة، ذاكرة، أمن، داشبورد"],["القانون والمالية والعلاقات",6,"قانونيون، توزيع وPR، ماليون"],["خدمة الزبائن والولاء",4,"ردود، برامج الولاء"]];
+var KPI=[["sales","مبيعات اليوم"],["followers","المتابعون"],["likes","اللايكات"],["comments","التعليقات"],["stock","المخزون"],["returns","المرتجعات"],["errors","أخطاء الـAI"],["next","المهمة الجاية"]];
+var S={ap:false,stopped:false,kpi:{},log:[]};
+try{var r=localStorage.getItem("dak");if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+function save(){try{localStorage.setItem("dak",JSON.stringify(S))}catch(e){}try{sync()}catch(e){}}
+var DB=null,_st=null;
+function sync(){clearTimeout(_st);_st=setTimeout(function(){if(!DB)return;try{DB.doc("app/profile").set({facts:S.profile||[],updated:new Date().toISOString()});DB.doc("app/state").set({ap:!!S.ap,stopped:!!S.stopped,kpi:S.kpi||{},updated:new Date().toISOString()})}catch(e){}
+S.log.slice(0,8).forEach(function(l){if(!l.id)return;try{DB.doc("instructions/i"+l.id).set(JSON.parse(JSON.stringify(l)))}catch(e){}})},900)}
+try{claude.use("db").then(function(d){DB=d;try{DB.collection("app").onSnapshot(function(sn){sn.docs.forEach(function(x){if(x.id==="profile"){var f=(x.data()||{}).facts;if(Array.isArray(f)&&JSON.stringify(f)!==JSON.stringify(S.profile)){S.profile=f;try{localStorage.setItem("dak",JSON.stringify(S))}catch(e){}render()}}})})}catch(e){}sync()}).catch(function(){})}catch(e){}
+var $=function(i){return document.getElementById(i)};
+function esc(t){var d=document.createElement("div");d.textContent=t;return d.innerHTML}
+function render(){
+  var a=$("ap");
+  if(S.stopped){a.textContent="موقوف طارئ";a.className="status stop";$("apb").textContent="استئناف";$("aphint").textContent="كل النشر متوقف حتى تستأنف."}
+  else if(S.ap){a.textContent="ON";a.className="status on";$("apb").textContent="أوقف Autopilot";$("aphint").textContent="النشر والردود والجدولة بلا موافقة."}
+  else{a.textContent="OFF";a.className="status off";$("apb").textContent="شغّل Autopilot";$("aphint").textContent="كل شي ينتظر موافقتك."}
+  $("kpi").innerHTML=KPI.map(function(k){return '<div class="k">'+k[1]+'<input data-k="'+k[0]+'" value="'+esc(S.kpi[k[0]]||"")+'" placeholder="0"></div>'}).join("");
+  document.querySelectorAll("[data-k]").forEach(function(i){i.oninput=function(){S.kpi[i.dataset.k]=i.value;save()}});
+  $("prof").innerHTML='<div class="sub" style="margin-bottom:8px">كل فريق يقرا هذه المعلومات قبل أي مهمة.</div>'+(S.profile||[]).map(function(f,i){return '<div class="dep"><div>'+esc(f)+'</div><button class="sec" data-pdel="'+i+'">✕</button></div>'}).join("")+'<div style="display:flex;gap:8px;margin-top:10px"><input id="pnew" placeholder="أضف معلومة ثابتة…" style="flex:1;font:inherit;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)"><button id="padd">أضف</button></div>';
+$("log").innerHTML=S.log.length?S.log.map(function(l){
+var box='margin-top:6px;padding:8px;border:1px solid var(--bd);border-radius:10px;white-space:pre-wrap;font-size:13px';
+var h='<div class="log"><small>'+esc(l.t)+(S.ap?' · Autopilot ON':' · ينتظر موافقة')+'</small><br><b>'+esc(l.x)+'</b>';
+if(l.st)h+='<div class="sub" style="margin-top:6px">⏳ '+esc(l.st)+'</div>';
+if(l.und&&l.und.summary)h+='<div class="sub" style="margin-top:6px">🧠 فهمت: '+esc(String(l.und.summary))+'</div>';
+if(l.clar){h+='<div style="'+box+'"><b>❓ '+esc(String(l.clar.q))+' (علّم بـ ✓)</b>'+l.clar.options.map(function(o,i){return '<label style="display:flex;gap:10px;margin-top:8px;white-space:normal"><input type="checkbox" data-cid="'+l.id+'" data-i="'+i+'" '+(l.clar.sel===i?'checked ':'')+(l.clar.done?'disabled ':'')+'style="width:22px;height:22px;flex:none"><span>'+esc(String(o))+'</span></label>'}).join("")+(l.clar.done?'':'<button data-cgo="'+l.id+'" style="width:100%;margin-top:10px">أكّد</button>')+'</div>'}
+if(l.trend)h+='<div style="'+box+'"><b>📈 فريق التريندات</b>\n'+esc(String(l.trend))+'</div>';
+if(l.pick&&l.pick.topics&&l.pick.topics.length){h+='<div style="'+box+'"><b>🗳 اختر الموضوع، علّم بـ ✓</b>'+l.pick.topics.map(function(t,i){return '<label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px;white-space:normal"><input type="checkbox" data-id="'+l.id+'" data-i="'+i+'" '+((l.pick.sel||[]).indexOf(i)>-1?'checked ':'')+(l.pick.done?'disabled ':'')+'style="width:22px;height:22px;margin-top:2px;flex:none"><span><b>'+esc(String(t.t))+'</b><br><small>'+esc(String(t.why||""))+'</small></span></label>'}).join("")+(l.pick.done?'':'<button data-go="'+l.id+'" style="width:100%;margin-top:12px">نفّذ الاختيار</button><button class="sec" data-re="'+l.id+'" style="width:100%;margin-top:8px">اقتراحات جديدة</button>')+'</div>'}
+if(l.r)h+='<div style="margin-top:6px;white-space:pre-wrap;color:var(--ac)">↳ '+esc(String(l.r))+'</div>';
+(l.tasks||[]).forEach(function(k){h+='<div style="margin-top:8px">• <b>'+esc(String(k.dept||""))+' · '+esc(String(k.role||""))+'</b>: '+esc(String(k.task||""))+(k.deadline?' <small>('+esc(String(k.deadline))+')</small>':'')+(k.out?'<div style="'+box+'">'+esc(String(k.out))+'</div>':'')+'</div>'});
+if((l.qa||[]).length)h+='<div style="'+box+'"><b>💬 مشاورات الفريق</b>'+l.qa.map(function(q){return '\n\n'+esc(String(q.from))+' ← '+esc(String(q.to))+': '+esc(String(q.q))+'\n↳ '+esc(String(q.a||"…"))}).join("")+'</div>';
+if(l.fin)h+='<div style="'+box+'"><b>✅ تقييم المدير التنفيذي</b>\n'+esc(String(l.fin.verdict||""))+'\n\n📊 احتمال النجاح (تقديري، مش ضمان): '+esc(String(l.fin.success||"؟"))+'\n'+esc(String(l.fin.why||""))+'</div>';if(l.fin&&(l.fin.ceoQ||[]).length){h+='<div style="'+box+'"><b>❓ أسئلة تحتاج اختيارك، علّم بـ ✓</b>'+l.fin.ceoQ.map(function(q,qi){var o=(q&&q.options)||[];return '<div style="margin-top:10px"><b>'+esc(String((q&&q.q)||q))+'</b>'+o.map(function(op,oi){return '<label style="display:flex;gap:10px;margin-top:6px;white-space:normal"><input type="checkbox" data-fid="'+l.id+'" data-q="'+qi+'" data-o="'+oi+'" '+(((l.fin.sel||{})[qi]===oi)?'checked ':'')+'style="width:22px;height:22px;flex:none"><span>'+esc(String(op))+'</span></label>'}).join("")+'</div>'}).join("")+'</div>'}
+return h+'</div>'}).join(""):'<div class="sub">ما كاين تعليمات بعد.</div>';
+}
+$("deps").innerHTML=DEPS.map(function(d){return '<div class="dep"><div>'+d[0]+'<small>'+d[2]+'</small></div><b>'+d[1]+'</b></div>'}).join("");
+$("apb").onclick=function(){if(S.stopped){S.stopped=false}else{S.ap=!S.ap}save();render()};
+$("es").onclick=function(){S.stopped=true;S.ap=false;save();render()};
+var HW="قواعد الكتابة البشرية: ابدأ مباشرة بلا مقدمات. بدّل بين جمل قصيرة (3 إلى 5 كلمات) وجمل طويلة منسابة. لا تبدأ جملتين متتاليتين بنفس الكلمة أو البنية. اكسر التناظر، بلا قوائم من ثلاثة إجباريا. أفعال ملموسة. بلا كلمات الذكاء الاصطناعي الجاهزة. لا تختم بخلاصة. بالدارجة الجزائرية إلا إذا المهمة تطلب لغة أخرى. ";
+var BRAND="هوية دار الكتب KH: خلفية بنية داكنة (#2a1a0e إلى #78391c)، ذهبي #e8aa50، كريمي #faf0e0، خط عريض، كتاب مفتوح كشعار. لا تغيّر الأسلوب بين الملفات. ";
+var SKV="مهارة الإنتاج البصري: PDF جاهز للطباعة والرقمي بخطوط ثابتة ودقة عالية. صور (غلاف، منشور، ستوري، غلاف ريلز) بنفس الألوان والهوية. فيديو Reels وYouTube بجودة 4K ومونتاج نظيف. غلاف نسخة طباعة ونسخة رقمية بنفس التصميم. افحص الجودة قبل التسليم. ";
+var SKC="مهارة المونتاج السينمائي: قص مثل الأفلام لا مثل المقاطع الهاوية. إيقاع يشد من الثانية الأولى ونهاية تخلي المشاهد يكمل. تدريج لوني سينمائي وصوت نظيف وموسيقى تعلو وتنزل. انتقالات ناعمة ونصوص متحركة بلا مبالغة. كل فيديو له بداية وذروة ونهاية ورسالة. ";
+function skillsFor(d){d=String(d||"");var o=HW;if(d.indexOf("التصميم")>-1||d.indexOf("الفيديو")>-1)o+=BRAND+SKV;if(d.indexOf("الفيديو")>-1)o+=SKC;return o}
+function getTrends(){return new Promise(function(res){var t=setTimeout(function(){res(null)},6000);try{claude.use("db").then(function(db){db.collection("trends").limit(1).onSnapshot(function(sn){clearTimeout(t);var d=sn.docs[0];res(d?d.data():null)})}).catch(function(){res(null)})}catch(e){res(null)}})}
+function pj(t){try{var a=t.indexOf("{"),b=t.lastIndexOf("}");return JSON.parse(t.slice(a,b+1))}catch(e){return null}}
+async function ask(p){var sm=await claude.use("sample");if(!sm)throw {code:"unavailable"};var o=await sm(CTX()+p,{cache:false});return String(o.text||"")}
+
+if(!Array.isArray(S.profile))S.profile=["الكتّاب الدائمون لدار الكتب KH: «خطره وسيم» و«حمد الهادي»"];
+function CTX(){return S.profile&&S.profile.length?"معلومات ثابتة عن الشركة، التزم بها دائما ولا تناقضها:\n"+S.profile.map(function(x){return "- "+x}).join("\n")+"\n\n":""}
+function addFacts(a){var n=0;a.forEach(function(f){f=String(f||"").trim();if(f&&S.profile.indexOf(f)<0){S.profile.push(f);n++}});S.profile=S.profile.slice(-40);save();render();return n}
+function UND(e){var u=e.und||{};return u.summary?"فهم المدير التنفيذي للتعليمة: "+u.summary+(u.entities&&u.entities.length?" | الكيانات: "+JSON.stringify(u.entities):"")+"\n":""}
+function find(id){return S.log.filter(function(x){return String(x.id)===String(id)})[0]}
+function step(e,m){e.st=m;save();render()}
+async function propose(e){
+try{
+if(!e.und){step(e,"المدير التنفيذي يفهم التعليمة…");
+var u=pj(await ask("أنت المدير التنفيذي لدار الكتب KH. اقرأ تعليمة المدير (CEO) بعناية قبل أي تنفيذ. لا تفترض أبدا أن الجملة تخص كتابا أو موضوعا إلا إذا قال ذلك صراحة. أسماء الأشخاص قد تكون كتّابا أو موظفين أو شركاء، وليست عناوين كتب.\nالتعليمة: "+e.x+"\nحدد نوعها: \"info\" إذا كانت معلومة أو قاعدة دائمة عن الشركة (مثل من هم الكتّاب أو تفضيل ثابت) وتُحفظ للمستقبل، \"question\" إذا كانت سؤالا، \"task\" إذا كانت تطلب تنفيذ عمل. استخرج الكيانات (أشخاص، منتجات). إذا كان الفهم غامضا فعلا اطرح سؤالا واحدا مع 2 إلى 4 خيارات جاهزة، وإلا اترك clarify فارغا. لا تخترع.\nأعد JSON فقط: {\"type\":\"info|question|task\",\"summary\":\"كيف فهمت التعليمة في جملة بالدارجة\",\"entities\":[{\"name\":\"\",\"role\":\"\"}],\"facts\":[\"معلومة ثابتة تُحفظ، فقط إذا type=info\"],\"answer\":\"الجواب إذا type=question\",\"clarify\":{\"q\":\"\",\"options\":[]}}"));
+e.und=u||{type:"task",summary:e.x};save();render()}
+var un=e.und;
+if(!e.clar&&un.clarify&&un.clarify.q&&Array.isArray(un.clarify.options)&&un.clarify.options.length>1){e.clar={q:String(un.clarify.q),options:un.clarify.options.slice(0,4),sel:null,done:false};step(e,"أحتاج توضيحك ✓");return}
+if(un.type==="info"){addFacts(un.facts&&un.facts.length?un.facts:[e.x]);e.r="فهمت: "+String(un.summary||"")+"\n✅ حفظتها في ذاكرة الشركة، وكل الفرق تلتزم بيها من دوك.";e.st="";save();render();return}
+if(un.type==="question"){e.r=String(un.answer||un.summary||"");e.st="";save();render();return}
+step(e,"فريق التريندات يشتغل…");
+var tr=await getTrends();var TRX=tr&&tr.items?tr.items.map(function(x){return "- "+x}).join("\n"):"(ما كاين تريندات محفوظة)";var SC=tr&&tr.scope?tr.scope:"";
+if(!e.trend){e.trend=await ask(UND(e)+"أنت فريق محللي التريندات في دار الكتب KH. تعليمة الـCEO: "+e.x+"\nالتريندات المتوفرة (آخر تحديث "+(tr&&tr.updated||"؟")+"):\n"+TRX+"\nحدود البيانات: "+SC+"\nلا تتعامل مع التعليمة كأنها كتاب إلا إذا كانت كذلك فعلا. استخرج بالدارجة الجزائرية: أي تريند يخدم هذه التعليمة، وشنو ما تعرفوش. اعتمد على التريندات المذكورة فقط ولا تخترع أرقام. بدون مقدمات، 5 أسطر على الأكثر.")}
+step(e,"فريق الإنتاج والتريندات يقترحون المواضيع…");
+var pr=pj(await ask(UND(e)+"أنت فريق الإنتاج مع فريق التريندات في دار الكتب KH. تعليمة الـCEO: "+e.x+"\nتقرير التريندات:\n"+e.trend+"\nاقترح 5 مواضيع مختلفة جاهزة للتنفيذ تناسب التعليمة ومبنية على التريندات، ولكل موضوع سبب في جملة واحدة بالدارجة الجزائرية. إذا التعليمة تحدد موضوعا واضحا ومحددا فأعد topics فارغة. لا تخترع معلومات.\nأعد JSON فقط: {\"topics\":[{\"t\":\"الموضوع\",\"why\":\"السبب\"}]}"));
+var tp=(pr&&Array.isArray(pr.topics)?pr.topics:[]).slice(0,5).filter(function(x){return x&&x.t});
+if(!tp.length){e.pick=null;return runRest(e)}
+e.pick={topics:tp,sel:[],done:false};step(e,"في انتظار اختيارك ✓")
+}catch(err){e.st="";e.r="تعذر التنفيذ ("+((err&&err.code)||"خطأ")+"). جرب مرة أخرى.";save();render()}}
+async function runRest(e){
+var v=e.x+(e.und&&e.und.summary?"\n(فهم التعليمة: "+e.und.summary+")":"")+(e.clar&&e.clar.sel!=null?"\n(توضيح من المدير: "+e.clar.options[e.clar.sel]+")":"");if(e.pick&&e.pick.sel&&e.pick.sel.length)v+="\nالموضوع اللي اختاره المدير: "+e.pick.sel.map(function(i){return e.pick.topics[i].t}).join(" + ");
+var ORG=DEPS.map(function(d){return d[0]+" ("+d[1]+" عامل): "+d[2]}).join("\n");
+try{
+step(e,"المدير التنفيذي يوزع المهام…");
+var plan=pj(await ask("أنت المدير التنفيذي (General Manager AI) لدار الكتب KH، شركة نشر كتب يديرها 80 عامل ذكاء اصطناعي.\nالأقسام والأدوار:\n"+ORG+"\n\nتعليمة الـCEO: "+v+"\n\nتقرير فريق التريندات:\n"+e.trend+"\n\nفكك التعليمة إلى مهام صغيرة (6 مهام على الأكثر)، لكل مهمة موظف واحد مسؤول (قسم ودور)، ورتبها حسب التسلسل المنطقي. لا تخترع مهام لم تُطلب. أي تغيير في الأسعار يحتاج موافقة الـCEO. الفريق يقرر وحدو ولا يسأل الـCEO إلا في الضروري جدا.\nأعد JSON فقط: {\"summary\":\"خلاصة بالدارجة في جملتين\",\"tasks\":[{\"dept\":\"\",\"role\":\"\",\"task\":\"\",\"deadline\":\"\"}]}"));
+if(!plan){e.st="";e.r="ما قدرتش نوزع المهام، جرب مرة أخرى.";save();render();return}
+e.r=String(plan.summary||"");e.tasks=(Array.isArray(plan.tasks)?plan.tasks:[]).slice(0,6);e.qa=[];save();render();
+var asks=[];
+for(var i=0;i<e.tasks.length;i++){var k=e.tasks[i];step(e,"«"+k.role+"» ينفذ مهمتو ("+(i+1)+"/"+e.tasks.length+")…");
+var board=e.tasks.slice(0,i).map(function(z){return "• "+z.role+": "+String(z.out||"").slice(0,350)}).join("\n");
+var raw=await ask("أنت «"+k.role+"» في قسم «"+k.dept+"» بدار الكتب KH. تعليمة الـCEO: "+v+"\nتقرير التريندات:\n"+e.trend+"\nشغل زملائك لحد الآن:\n"+(board||"(أنت الأول)")+"\n\nمهمتك: "+k.task+"\n"+skillsFor(k.dept)+"\nاعتمد على التريندات وشغل زملائك، وبدع من عندك: خذ قرارات إبداعية بنفسك بدل ما تسأل. اسأل زميل فقط إذا بدونو ما تقدرش تخدم، وسؤال واحد على الأكثر. لا تخترع معلومات (اللي ما تعرفوش اكتبو [ناقص: ...]). لا تنشر شي ولا تغيّر سعر.\nأعد JSON فقط: {\"out\":\"الناتج النهائي جاهز\",\"ask\":[{\"to\":\"دور الزميل\",\"q\":\"السؤال\"}]}");
+var r=pj(raw);k.out=r&&r.out?String(r.out):raw;if(r&&Array.isArray(r.ask)&&asks.length<4&&r.ask[0]&&r.ask[0].q)asks.push({from:k.role,to:String(r.ask[0].to||"المدير التنفيذي"),q:String(r.ask[0].q)});save();render()}
+var ceoQ=[];
+for(var a=0;a<asks.length;a++){var q=asks[a];step(e,"المشاورات بين الموظفين ("+(a+1)+"/"+asks.length+")…");e.qa.push(q);render();
+var tgt=e.tasks.filter(function(z){return String(z.role).indexOf(q.to)>-1||q.to.indexOf(String(z.role))>-1})[0];
+var ans=await ask("أنت «"+(tgt?tgt.role:"المدير التنفيذي")+"» في دار الكتب KH. زميلك «"+q.from+"» يسألك: "+q.q+"\nشغلك: "+(tgt?String(tgt.out||"").slice(0,500):"")+"\nجاوب بالدارجة في جملتين أو ثلاث، بلا اختراع. إذا السؤال خارج اختصاصك ابدأ بـ [تصعيد].");
+if(ans.indexOf("[تصعيد]")>-1||!tgt){step(e,"تصعيد السؤال للمدير التنفيذي…");
+ans=await ask("أنت المدير التنفيذي (General Manager AI) لدار الكتب KH. تعليمة الـCEO: "+v+"\nتقرير التريندات:\n"+e.trend+"\nالموظف «"+q.from+"» يسأل: "+q.q+"\nقرر وجاوب بالدارجة في جملتين وبدع، لأن الفريق مطلوب منو الاستقلالية. إذا القرار يحتاج معلومة موجودة عند الـCEO فقط (سعر، حساب، قرار نهائي) ابدأ بـ [للمدير] واكتب السؤال.");
+if(ans.indexOf("[للمدير]")>-1)ceoQ.push(ans.replace("[للمدير]","").trim())}
+q.a=ans;save();render()}
+step(e,"المدير التنفيذي يراجع النتيجة…");
+var fin=pj(await ask("أنت المدير التنفيذي لدار الكتب KH. تعليمة الـCEO: "+v+"\nالتريندات:\n"+e.trend+"\nنواتج الفريق:\n"+e.tasks.map(function(z){return "• "+z.role+": "+String(z.out||"").slice(0,400)}).join("\n")+"\nأسئلة معلقة للـCEO: "+JSON.stringify(ceoQ)+"\n\nقيّم العمل بصدق: هل الأفكار منسقة وتخدم التريند؟ شنو ناقص؟ أعط احتمال نجاح تقديري بنسبة مئوية مع سبب مرتبط بالتريندات (بدون ضمان ولا أرقام مخترعة). إذا لازم اختيار من الـCEO (أقصى سؤالين)، أعطه كخيارات جاهزة (2 إلى 4 خيارات لكل سؤال) حتى يختار بعلامة بدون كتابة.\nأعد JSON فقط: {\"verdict\":\"جملتين بالدارجة\",\"success\":\"مثلا 60% تقريبا\",\"why\":\"سبب جملة وحدة\",\"ceoQ\":[{\"q\":\"السؤال\",\"options\":[\"خيار 1\",\"خيار 2\"]}]}"));
+if(fin){fin.ceoQ=(Array.isArray(fin.ceoQ)?fin.ceoQ:[]).slice(0,2);fin.sel={};e.fin=fin}
+e.st=""}
+catch(err){e.st="";e.r=(e.r||"")+"\n⚠️ توقف التنفيذ ("+((err&&err.code)||"خطأ")+"). الجزء اللي كمل محفوظ."}
+save();render()}
+$("send").onclick=function(){var v=$("txt").value.trim();if(!v)return;var e={id:Date.now(),x:v,t:new Date().toLocaleString("ar-DZ"),st:"",tasks:[],qa:[]};S.log.unshift(e);S.log=S.log.slice(0,20);$("txt").value="";save();render();propose(e)};
+$("log").addEventListener("change",function(ev){var t=ev.target,d=t.dataset;
+if(d.id){var e=find(d.id);if(!e||!e.pick||e.pick.done)return;var i=+d.i,k=e.pick.sel.indexOf(i);if(k>-1)e.pick.sel.splice(k,1);else e.pick.sel.push(i);save();render()}
+else if(d.fid){var e2=find(d.fid);if(!e2||!e2.fin)return;e2.fin.sel=e2.fin.sel||{};if(e2.fin.sel[+d.q]===+d.o)delete e2.fin.sel[+d.q];else e2.fin.sel[+d.q]=+d.o;save();render()}});
+$("log").addEventListener("change",function(ev){var d=ev.target.dataset;if(!d.cid)return;var e=find(d.cid);if(!e||!e.clar||e.clar.done)return;var i=+d.i;e.clar.sel=e.clar.sel===i?null:i;save();render()});
+$("log").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b||!b.dataset.cgo)return;var e=find(b.dataset.cgo);if(!e||!e.clar||e.clar.sel==null||e.clar.done)return;e.clar.done=true;e.x=e.x+"\n(توضيح من المدير: "+e.clar.options[e.clar.sel]+")";e.und=null;save();render();propose(e)});
+$("prof").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;if(b.dataset.pdel!=null){S.profile.splice(+b.dataset.pdel,1);save();render()}else if(b.id==="padd"){var v=$("pnew").value.trim();if(v)addFacts([v])}});
+$("log").addEventListener("click",function(ev){var b=ev.target.closest("button");if(!b)return;var d=b.dataset;
+if(d.go){var e=find(d.go);if(!e||!e.pick||!e.pick.sel.length||e.pick.done)return;e.pick.done=true;save();render();runRest(e)}
+else if(d.re){var e3=find(d.re);if(!e3)return;e3.pick=null;propose(e3)}});
+render();
+(async function(){
+  var box=$("hist");
+  try{
+    var db=await claude.use("db");
+    if(!db){box.innerHTML='<div class="sub">السجل غير متاح هنا.</div>';return}
+    db.collection("snapshots").orderBy("date","desc").limit(30).onSnapshot(function(sn){
+      if(!sn.docs.length){box.innerHTML='<div class="sub">ما كاين أرقام مسجلة بعد.</div>';return}
+      box.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr class="k"><td>التاريخ</td><td>Instagram</td><td>Facebook</td><td>YouTube</td><td>فيديوهات</td></tr>'+
+      sn.docs.map(function(d){var x=d.data();return '<tr style="border-top:1px solid var(--bd)"><td>'+esc(String(x.date))+'</td><td>'+esc(String(x.ig_followers))+'</td><td>'+esc(String(x.fb_fans))+'</td><td>'+esc(String(x.yt_subs))+'</td><td>'+esc(String(x.yt_videos))+'</td></tr>'}).join("")+'</table></div>';
+    });
+  }catch(e){box.innerHTML='<div class="sub">تعذر تحميل السجل.</div>'}
+})();
+(async function(){
+var box=$("lib"),up=$("up"),items=[],tab="video",as=null,dbm=null;
+try{as=await claude.use("assets")}catch(e){}
+try{dbm=await claude.use("db")}catch(e){}
+var names={video:"فيديوهات",image:"صور",book:"كتب"};
+var PL=[["facebook","Facebook"],["instagram","Instagram"],["youtube","YouTube"]];
+function pubUI(x){var wrap=document.createElement("div");wrap.style.marginTop="6px";if(!dbm)return wrap;
+var btn=document.createElement("button");btn.className="sec";btn.textContent="📤 اطلب النشر";var panel=document.createElement("div");panel.hidden=true;panel.style.cssText="margin-top:8px;padding:10px;border:1px solid var(--bd);border-radius:12px";var built=false;
+btn.onclick=async function(){panel.hidden=!panel.hidden;if(panel.hidden||built)return;built=true;
+var cbs=[];PL.forEach(function(p){var l=document.createElement("label");l.style.cssText="display:flex;gap:10px;margin-bottom:6px";var c=document.createElement("input");c.type="checkbox";c.value=p[0];c.style.cssText="width:22px;height:22px";l.appendChild(c);l.appendChild(document.createTextNode(p[1]));panel.appendChild(l);cbs.push(c)});
+var ta=document.createElement("textarea");ta.rows=4;ta.value="…جاري كتابة وصف مقترح";panel.appendChild(ta);
+var go=document.createElement("button");go.textContent="أرسل للنشر";go.style.width="100%";var msg=document.createElement("div");msg.className="sub";msg.style.marginTop="6px";panel.appendChild(go);panel.appendChild(msg);
+try{var t=await ask("اكتب وصفا قصيرا لمنشور على السوشيال لدار الكتب KH عن: "+String(x.title||"")+". بالدارجة الجزائرية، جمل قصيرة وطويلة بالتناوب، بلا خاتمة تلخيصية، بلا اختراع معلومات، وانهِ بسؤال للمتابعين وهاشتاقات قليلة. النص فقط.");ta.value=t}catch(er){ta.value=""}
+go.onclick=async function(){var pl=cbs.filter(function(c){return c.checked}).map(function(c){return c.value});if(!pl.length){msg.textContent="علّم منصة واحدة على الأقل ✓";return}
+try{await dbm.doc("publish/p"+Date.now()).set({media:x.id,title:String(x.title||""),kind:x.kind,url:x.url,platforms:pl,caption:ta.value,status:"pending",ts:Date.now()});msg.textContent="أُرسل ✓ ينتظر النشر"}catch(er){msg.textContent="تعذر الإرسال ("+((er&&er.code)||"خطأ")+")"}}};
+wrap.appendChild(btn);wrap.appendChild(panel);return wrap}
+function drawLib(){box.textContent="";
+document.querySelectorAll("[data-tab]").forEach(function(b){b.style.background=b.dataset.tab===tab?"var(--ac)":"transparent";b.style.color=b.dataset.tab===tab?"#fff":"var(--tx)"});
+var list=items.filter(function(x){return x.kind===tab});
+if(!list.length){var n=document.createElement("div");n.className="sub";n.textContent="ما كاين "+names[tab]+" بعد.";box.appendChild(n);return}
+list.forEach(function(x){var u=String(x.url||"");if(u.indexOf("/_blob/")!==0&&u.indexOf("https://")!==0)return;
+var w=document.createElement("div");w.style.cssText="margin-bottom:14px";var c;
+if(x.kind==="video"){c=document.createElement("video");c.controls=true;c.playsInline=true;c.preload="metadata";c.src=u;c.style.cssText="width:100%;border-radius:12px;background:#000;max-height:70vh"}
+else if(x.kind==="image"){c=document.createElement("img");c.src=u;c.alt=String(x.title||"");c.style.cssText="width:100%;border-radius:12px"}
+else{c=document.createElement("a");c.href=u;c.target="_blank";c.rel="noopener";c.textContent="📖 افتح: "+String(x.title||"كتاب");c.style.cssText="display:block;padding:12px;border:1px solid var(--bd);border-radius:12px;color:var(--ac)"}
+w.appendChild(c);if(x.kind!=="book"){var t=document.createElement("div");t.className="sub";t.textContent=String(x.title||"");w.appendChild(t)}w.appendChild(pubUI(x));box.appendChild(w)})}
+document.querySelectorAll("[data-tab]").forEach(function(b){b.onclick=function(){tab=b.dataset.tab;drawLib()}});
+if(!dbm){box.textContent="المكتبة غير متاحة في هذا العرض.";return}
+var pb=document.createElement("div");pb.style.marginTop="16px";$("libc").appendChild(pb);
+dbm.collection("publish").orderBy("ts","desc").limit(12).onSnapshot(function(sn){pb.textContent="";if(!sn.docs.length)return;var h=document.createElement("div");h.innerHTML="<b>طلبات النشر</b>";pb.appendChild(h);sn.docs.forEach(function(d){var r=d.data(),st=r.status==="done"?"✅ نُشر":r.status==="blocked"?"⚠️ "+String(r.note||"متوقف"):"⏳ ينتظر";var l=document.createElement("div");l.className="log";l.textContent=st+" · "+String(r.title||"")+" · "+(r.platforms||[]).join("، ");pb.appendChild(l)})});
+dbm.collection("media").orderBy("ts","desc").limit(60).onSnapshot(function(sn){items=sn.docs.map(function(d){return d.data()});drawLib()});
+if(as){var f=document.createElement("input");f.type="file";f.accept="video/*,image/*,application/pdf";f.multiple=true;f.hidden=true;
+var bt=document.createElement("button");bt.textContent="➕ أضف فيديو أو صورة أو كتاب (PDF)";bt.style.width="100%";bt.onclick=function(){f.click()};
+var msg=document.createElement("div");msg.className="sub";msg.style.marginTop="6px";
+f.onchange=async function(){for(var i=0;i<f.files.length;i++){var fl=f.files[i];var k=fl.type.indexOf("video/")===0?"video":fl.type.indexOf("image/")===0?"image":fl.type==="application/pdf"?"book":null;
+if(!k){msg.textContent="نوع الملف ما يدعموش: "+fl.name;continue}
+msg.textContent="جاري رفع "+fl.name+"…";
+try{var r=await as.upload(fl);await dbm.doc("media/m"+Date.now()+i).set({kind:k,title:fl.name,id:r.id,url:r.url,ts:Date.now()+i});msg.textContent="تم الرفع ✓"}
+catch(er){msg.textContent="تعذر الرفع ("+((er&&er.code)||"خطأ")+"): "+((er&&er.message)||"")}}f.value=""};
+up.appendChild(bt);up.appendChild(f);up.appendChild(msg)}
+else{up.innerHTML='<div class="sub">الرفع متاح لمالك التطبيق فقط.</div>'}
+})();
+</script>
+</main>
+</body>
+</html>

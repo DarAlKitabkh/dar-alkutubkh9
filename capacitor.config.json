@@ -1,0 +1,8 @@
+{
+  "appId": "com.daralkutub.kh",
+  "appName": "دار الكتب KH",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
