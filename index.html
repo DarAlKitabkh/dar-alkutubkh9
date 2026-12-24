@@ -83,7 +83,7 @@ async function loadDashboard(){
  const [booksRes,agentsRes,stagesRes,approvalsRes,tasksRes]=await Promise.all([
   db.from('books').select('id,title,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(50),
   db.from('company_agents').select('agent_code,agent_name,role_name,specialty,status').eq('company_id',companyId).order('agent_code'),
-  db.from('workflow_stages').select('stage_number,title,status,notes').eq('company_id',companyId).order('stage_number'),
+  db.from('workflow_stages').select('stage_number,title,status,notes,books(title)').eq('company_id',companyId).not('book_id','is',null).order('stage_number'),
   db.from('approvals').select('id,approval_type,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30),
   db.from('company_tasks').select('task_name,status,description').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30)
  ]);
@@ -96,7 +96,7 @@ async function loadDashboard(){
  $('agentPreview').innerHTML=agents.length?agents.map(a=>'<div class="agent"><div class="agentico">◈</div><div><b>'+escapeHtml(a.agent_name||a.role_name)+'</b><small>'+escapeHtml(a.specialty||a.role_name||'دور إداري')+'</small></div><span class="pill">'+escapeHtml(statusLabel(a.status))+'</span></div>').join(''):'<div class="empty">لم تُسجّل أدوار الوكلاء لهذا الحساب بعد.</div>';
  const stages=stagesRes.data||[],done=stages.filter(s=>s.status==='completed').length;
  $('workflowSummary').textContent=stages.length+' مرحلة مسجلة — '+done+' مكتملة ('+(stages.length?Math.round(done/stages.length*100):0)+'٪)';
- $('workflowRows').innerHTML=stages.length?stages.map(s=>'<tr><td>'+s.stage_number+'</td><td>'+escapeHtml(s.title)+'</td><td>'+escapeHtml(statusLabel(s.status))+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">لم تُنشأ مراحل لهذا الحساب بعد.</td></tr>';
+ $('workflowRows').innerHTML=stages.length?stages.map(s=>'<tr><td>'+s.stage_number+'</td><td>'+escapeHtml(s.books?.title||'كتاب')+' — '+escapeHtml(s.title)+'</td><td>'+escapeHtml(statusLabel(s.status))+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">لم تُنشأ مراحل لهذا الحساب بعد.</td></tr>';
  const approvals=approvalsRes.data||[],pending=approvals.filter(a=>a.status==='pending').length;
  $('approvalsCount').textContent=pending;
  $('approvalRows').innerHTML=approvals.length?approvals.map(a=>'<tr><td>'+escapeHtml(a.approval_type)+'</td><td>'+escapeHtml(statusLabel(a.status))+'</td><td>'+new Date(a.created_at).toLocaleDateString('ar-DZ')+'</td><td>'+(a.status==='pending'?'<button class="miniBtn" data-approval="'+a.id+'" data-decision="approved">اعتماد</button><button class="miniBtn reject" data-approval="'+a.id+'" data-decision="rejected">رفض</button>':'—')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد موافقات مسجلة.</td></tr>';
@@ -116,7 +116,7 @@ $('approvalRows').addEventListener('click',async e=>{
  if(error){alert('تعذر حفظ القرار: '+error.message);btn.disabled=false;return;}
  await loadDashboard();
 });
-$('newBook').onclick=async()=>{const title=prompt('أدخل عنوان مشروع الكتاب:');if(!title||!title.trim())return;const {data:userData}=await db.auth.getUser();const {data:company}=await db.from('company_profiles').select('id').eq('owner_id',userData.user.id).maybeSingle();if(!company){alert('لم يتم العثور على ملف الشركة لهذا الحساب.');return;}const {error}=await db.from('books').insert({company_id:company.id,title:title.trim(),status:'planning'});if(error){alert('تعذر حفظ المشروع: '+error.message);return;}await loadDashboard();};
+$('newBook').onclick=async()=>{const title=prompt('أدخل عنوان مشروع الكتاب:');if(!title||!title.trim())return;const btn=$('newBook');btn.disabled=true;const {data,error}=await db.rpc('create_book_project',{p_title:title.trim()});btn.disabled=false;if(error){alert('تعذر إنشاء مشروع الكتاب ومراحله: '+error.message);return;}await loadDashboard();alert('تم حفظ مشروع الكتاب وإنشاء مراحله الـ17 بنجاح.');};
 $('logout').onclick=async()=>{await db.auth.signOut();companyId=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden');};
 db.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user);});
 db.auth.onAuthStateChange((_event,session)=>{if(session)showApp(session.user);});
