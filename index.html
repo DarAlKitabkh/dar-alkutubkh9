@@ -22,7 +22,6 @@
    <button class="btn" id="authSubmit" type="submit">تسجيل الدخول</button>
   </form>
   <div class="msg" id="authMsg" role="status"></div>
-  <div class="switch"><span id="switchText">ليس لديك حساب؟</span> <a id="switchMode">إنشاء حساب</a></div>
  </div>
 </div>
 <div id="appView" class="shell hidden">
@@ -65,12 +64,10 @@ const SUPABASE_URL='https://xaaykfnqqkywdamnuxsx.supabase.co';
 const SUPABASE_KEY='sb_publishable_f4KXxXF1vYCmKM4LZxtMpQ_Iz6IlDfe';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const $=id=>document.getElementById(id);
-let signUpMode=false;
 const agentOptions=[['CEO','الرئيس التنفيذي'],['COO','مدير العمليات'],['CFO','المدير المالي'],['PMO','مدير المشاريع'],['MARKET','محلل السوق'],['TRENDS','مستكشف الترندات'],['IDEAS','مولد الأفكار'],['DATA','محلل البيانات'],['WRITER','الكاتب'],['EDITOR','المحرر'],['PROOF','المدقق اللغوي'],['TRANSLATOR','المترجم'],['DESIGNER','المصمم'],['FORMATTER','منسق الكتب'],['PUBLISHER','مسؤول النشر الرقمي'],['MARKETING','مسؤول التسويق'],['SUPPORT','خدمة العملاء'],['FACTCHECK','مدقق الحقائق'],['LEGAL','مسؤول الامتثال'],['QA','ضمان الجودة']];
 let companyId=null;
 $('year').textContent=new Date().getFullYear();
-$('switchMode').onclick=()=>{signUpMode=!signUpMode;$('authSubmit').textContent=signUpMode?'إنشاء الحساب':'تسجيل الدخول';$('switchText').textContent=signUpMode?'لديك حساب بالفعل؟':'ليس لديك حساب؟';$('switchMode').textContent=signUpMode?'تسجيل الدخول':'إنشاء حساب';$('password').autocomplete=signUpMode?'new-password':'current-password';$('authMsg').textContent='';};
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=$('authSubmit'),msg=$('authMsg');submit.disabled=true;msg.textContent=signUpMode?'جارٍ إنشاء الحساب...':'جارٍ تسجيل الدخول...';try{const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!email||!password)throw new Error('أدخل البريد الإلكتروني وكلمة المرور.');const result=signUpMode?await db.auth.signUp({email,password}):await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(signUpMode&&!result.data.session){msg.textContent='تم إرسال طلب التسجيل. تحقق من بريدك الإلكتروني لتأكيد الحساب، ثم ارجع لتسجيل الدخول.';return;}if(!result.data.user)throw new Error('لم يرجع نظام المصادقة بيانات المستخدم. حاول مجدداً.');await showApp(result.data.user);}catch(err){console.error('Authentication error:',err);msg.textContent='تعذر إكمال العملية: '+(err?.message||'خطأ غير معروف')+' — تحقق من الاتصال وصحة البيانات ثم أعد المحاولة.';}finally{submit.disabled=false;}});
+$('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=$('authSubmit'),msg=$('authMsg');submit.disabled=true;msg.textContent='جارٍ تسجيل الدخول...';try{const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!email||!password)throw new Error('أدخل البريد الإلكتروني وكلمة المرور.');const result=await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(!result.data.user)throw new Error('لم يرجع نظام المصادقة بيانات المستخدم. حاول مجدداً.');await showApp(result.data.user);}catch(err){console.error('Authentication error:',err);msg.textContent='تعذر تسجيل الدخول: '+(err?.message||'خطأ غير معروف')+' — تحقق من البيانات والاتصال.';}finally{submit.disabled=false;}});
 async function showApp(user){$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=user?.email||'';await loadDashboard();}
 const statusLabel=s=>({idea:'فكرة',research:'بحث',planning:'تخطيط',writing:'كتابة',editing:'تحرير',design:'تصميم',review:'مراجعة',ready_for_approval:'بانتظار الموافقة',approved:'معتمد',published:'منشور',paused:'متوقف',planned:'مخطط',active:'نشط',pending:'قيد الانتظار',in_progress:'قيد التنفيذ',blocked:'متعثر',completed:'مكتمل',cancelled:'ملغاة',rejected:'مرفوض',changes_requested:'مطلوب تعديل'}[s]||s||'—');
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
