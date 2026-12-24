@@ -84,7 +84,7 @@ async function loadDashboard(){
   db.from('books').select('id,title,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(50),
   db.from('company_agents').select('agent_code,agent_name,role_name,specialty,status').eq('company_id',companyId).order('agent_code'),
   db.from('workflow_stages').select('stage_number,title,status,notes,books(title)').eq('company_id',companyId).not('book_id','is',null).order('stage_number'),
-  db.from('approvals').select('id,approval_type,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30),
+  db.from('approvals').select('id,book_id,approval_type,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30),
   db.from('company_tasks').select('task_name,status,description,result,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30)
  ]);
  if(booksRes.error) console.warn('books:',booksRes.error.message);
@@ -110,10 +110,16 @@ async function loadDashboard(){
 $('approvalRows').addEventListener('click',async e=>{
  const btn=e.target.closest('button[data-approval]');if(!btn)return;
  const id=btn.dataset.approval,decision=btn.dataset.decision;
- if(!confirm(decision==='approved'?'هل تؤكد اعتماد هذه الموافقة؟':'هل تؤكد رفض هذه الموافقة؟'))return;
+ if(!confirm(decision==='approved'?'هل تؤكد اعتماد هذه الموافقة؟ الاعتماد لا ينشر الكتاب تلقائياً.':'هل تؤكد رفض هذه الموافقة؟'))return;
  btn.disabled=true;
- const {error}=await db.from('approvals').update({status:decision,decided_at:new Date().toISOString()}).eq('id',id).eq('company_id',companyId);
+ const selected=(await db.from('approvals').select('id,book_id').eq('id',id).eq('company_id',companyId).single()).data;
+ const {error}=await db.from('approvals').update({status:decision,decided_at:new Date().toISOString(),decision_note:decision==='approved'?'اعتماد بشري من لوحة القيادة':'رفض بشري من لوحة القيادة'}).eq('id',id).eq('company_id',companyId);
  if(error){alert('تعذر حفظ القرار: '+error.message);btn.disabled=false;return;}
+ if(selected?.book_id){
+   await db.from('workflow_stages').update({status:decision==='approved'?'completed':'changes_requested'}).eq('company_id',companyId).eq('book_id',selected.book_id).eq('stage_number',15);
+   if(decision==='approved') await db.from('books').update({status:'approved'}).eq('id',selected.book_id).eq('company_id',companyId);
+   else await db.from('books').update({status:'paused'}).eq('id',selected.book_id).eq('company_id',companyId);
+ }
  await loadDashboard();
 });
 $('newBook').onclick=async()=>{const title=prompt('أدخل عنوان مشروع الكتاب:');if(!title||!title.trim())return;const btn=$('newBook');btn.disabled=true;const {data,error}=await db.rpc('create_book_project',{p_title:title.trim()});btn.disabled=false;if(error){alert('تعذر إنشاء مشروع الكتاب ومراحله: '+error.message);return;}await loadDashboard();alert('تم حفظ مشروع الكتاب وإنشاء مراحله الـ17 بنجاح.');};
