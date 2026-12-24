@@ -50,11 +50,11 @@
    </div>
    <div class="sectionrow">
     <section class="panel" id="workflow"><h2>مراحل سير الإنتاج</h2><div class="sub">المراحل المسجلة فعلياً في قاعدة البيانات لكل شركة</div><div id="workflowSummary" class="sub">سجّل الدخول لعرض المراحل.</div><div class="tablewrap"><table><thead><tr><th>رقم</th><th>المرحلة</th><th>الحالة</th></tr></thead><tbody id="workflowRows"><tr><td colspan="3" class="empty">لا توجد بيانات بعد.</td></tr></tbody></table></div></section>
-    <section class="panel" id="agents"><h2>منظومة الوكلاء</h2><div class="sub">الأدوار المسجلة في قاعدة البيانات. وجود الدور لا يعني أن التنفيذ الآلي مفعّل.</div><div class="agentgrid" id="agentPreview"><div class="empty">جارٍ تحميل الوكلاء…</div></div></section>
+    <section class="panel" id="agents"><h2>منظومة الوكلاء</h2><div class="sub">الأدوار العشرون المتاحة. شغّل الوكيل من صف الكتاب المناسب.</div><div class="agentgrid" id="agentPreview"><div class="empty">جارٍ تحميل الوكلاء…</div></div></section>
    </div>
    <section class="panel" id="projects" style="margin-top:17px"><h2>المشاريع والكتب</h2><div class="sub">قائمة المشاريع المرتبطة بحسابك</div><div class="tablewrap"><table><thead><tr><th>عنوان المشروع</th><th>الحالة</th><th>تاريخ الإنشاء</th><th>تشغيل الوكيل</th></tr></thead><tbody id="booksRows"><tr><td colspan="4" class="empty">لا توجد مشاريع بعد. ابدأ بإنشاء مشروعك الأول.</td></tr></tbody></table></div></section>
    <section class="panel" id="approvals" style="margin-top:17px"><h2>الموافقات البشرية</h2><div class="sub">لا يُعتمد أي نشر تلقائياً. يمكنك تسجيل قرارك هنا.</div><div class="tablewrap"><table><thead><tr><th>نوع الموافقة</th><th>الحالة</th><th>التاريخ</th><th>الإجراء</th></tr></thead><tbody id="approvalRows"><tr><td colspan="4" class="empty">لا توجد موافقات بعد.</td></tr></tbody></table></div></section>
-   <section class="panel" id="tasks" style="margin-top:17px"><h2>مهام التشغيل</h2><div class="sub">متابعة المهام المسجلة للمشروع — دون تشغيل وكلاء تلقائيين</div><div class="tablewrap"><table><thead><tr><th>المهمة</th><th>الحالة</th><th>الوصف</th><th>النتيجة</th></tr></thead><tbody id="taskRows"><tr><td colspan="3" class="empty">لا توجد مهام بعد.</td></tr></tbody></table></div></section>
+   <section class="panel" id="tasks" style="margin-top:17px"><h2>مهام التشغيل</h2><div class="sub">متابعة تشغيل الوكلاء والنتائج المحفوظة للمراجعة البشرية</div><div class="tablewrap"><table><thead><tr><th>المهمة</th><th>الحالة</th><th>الوصف</th><th>النتيجة</th></tr></thead><tbody id="taskRows"><tr><td colspan="3" class="empty">لا توجد مهام بعد.</td></tr></tbody></table></div></section>
    <p class="sub" style="text-align:center;margin:24px 0 0">دار الكتب للعقول الذكية KH © <span id="year"></span></p>
   </div>
  </main>
@@ -85,12 +85,12 @@ async function loadDashboard(){
   db.from('company_agents').select('agent_code,agent_name,role_name,specialty,status').eq('company_id',companyId).order('agent_code'),
   db.from('workflow_stages').select('stage_number,title,status,notes,books(title)').eq('company_id',companyId).not('book_id','is',null).order('stage_number'),
   db.from('approvals').select('id,approval_type,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30),
-  db.from('company_tasks').select('task_name,status,description').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30)
+  db.from('company_tasks').select('task_name,status,description,result,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(30)
  ]);
  if(booksRes.error) console.warn('books:',booksRes.error.message);
  const books=booksRes.data||[];
  $('booksCount').textContent=books.length;
- $('booksRows').innerHTML=books.length?books.map(b=>'<tr><td>'+escapeHtml(b.title||'كتاب دون عنوان')+'</td><td>'+escapeHtml(statusLabel(b.status))+'</td><td>'+new Date(b.created_at).toLocaleDateString('ar-DZ')+'</td><td><select class="agentPick" data-agent-choice="'+b.id+'">'+agentOptions.map(([code,name])=>'<option value="'+code+'">'+escapeHtml(name)+'</option>').join('')+'</select> <button class="miniBtn" data-run-book="'+b.id+'">تشغيل</button></td></tr>').join(''):'<tr><td colspan="3" class="empty">لا توجد مشاريع بعد. ابدأ بإنشاء مشروعك الأول.</td></tr>';
+ $('booksRows').innerHTML=books.length?books.map(b=>'<tr><td>'+escapeHtml(b.title||'كتاب دون عنوان')+'</td><td>'+escapeHtml(statusLabel(b.status))+'</td><td>'+new Date(b.created_at).toLocaleDateString('ar-DZ')+'</td><td><select class="agentPick" data-agent-choice="'+b.id+'">'+agentOptions.map(([code,name])=>'<option value="'+code+'">'+escapeHtml(name)+'</option>').join('')+'</select> <button class="miniBtn" data-run-book="'+b.id+'">تشغيل</button></td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد مشاريع بعد. ابدأ بإنشاء مشروعك الأول.</td></tr>';
  const agents=agentsRes.data||[];
  $('agentsCount').textContent=agents.length;
  $('agentPreview').innerHTML=agents.length?agents.map(a=>'<div class="agent"><div class="agentico">◈</div><div><b>'+escapeHtml(a.agent_name||a.role_name)+'</b><small>'+escapeHtml(a.specialty||a.role_name||'دور إداري')+'</small></div><span class="pill">'+escapeHtml(statusLabel(a.status))+'</span></div>').join(''):'<div class="empty">لم تُسجّل أدوار الوكلاء لهذا الحساب بعد.</div>';
