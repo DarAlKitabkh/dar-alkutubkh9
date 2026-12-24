@@ -13,18 +13,7 @@
  .agentPick{max-width:145px;padding:7px;border:1px solid #dce3ee;border-radius:8px;background:#fff;color:#24324a;margin:3px}details pre{white-space:pre-wrap;max-width:340px;max-height:260px;overflow:auto;font-family:inherit;font-size:12px} </style>
 </head>
 <body>
-<div id="authView" class="auth">
- <div class="authbox">
-  <div class="logo">KH</div><h1>دار الكتب للعقول الذكية</h1><p>مركز القيادة والإدارة — سجّل الدخول للمتابعة</p>
-  <form id="authForm">
-   <label class="field"><span>البريد الإلكتروني</span><input id="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
-   <label class="field"><span>كلمة المرور</span><input id="password" type="password" required minlength="6" autocomplete="current-password" placeholder="••••••••"></label>
-   <button class="btn" id="authSubmit" type="submit">تسجيل الدخول</button>
-  </form>
-  <div class="msg" id="authMsg" role="status"></div>
- </div>
-</div>
-<div id="appView" class="shell hidden">
+<div id="appView" class="shell">
  <aside class="side">
   <div class="brand"><div class="logo">KH</div><div class="brandtext"><b>دار الكتب KH</b><small>مركز القيادة الذكي</small></div></div>
   <div><div class="navlabel">القائمة الرئيسية</div><nav class="nav">
@@ -38,9 +27,9 @@
   <div class="sidefoot">منصة إدارة صناعة الكتب<br>الإصدار الأول — لوحة تجريبية</div>
  </aside>
  <main class="main">
-  <header class="top"><div class="crumb">دار الكتب KH / <b>لوحة القيادة</b></div><div class="topright"><span id="userEmail" class="crumb"></span><div class="avatar">KH</div><button id="logout" class="btn light">خروج</button></div></header>
+  <header class="top"><div class="crumb">دار الكتب KH / <b>لوحة القيادة</b></div><div class="topright"><span class="crumb">وضع العرض العام</span><div class="avatar">KH</div></div></header>
   <div class="content">
-   <div class="welcome"><div><h1>مرحباً بك في مركز القيادة</h1><p>نظرة عامة على منظومة إدارة إنتاج الكتب والمشاريع.</p></div><button class="btn" id="newBook">＋ مشروع كتاب جديد</button></div>
+   <div class="welcome"><div><h1>مرحباً بك في مركز القيادة</h1><p>نظرة عامة على منظومة إدارة إنتاج الكتب والمشاريع.</p></div><span class="pill">لوحة عامة للقراءة فقط</span></div>
    <div class="grid">
     <div class="stat"><div class="stathead"><span>إجمالي المشاريع</span><span class="staticon">▣</span></div><div class="statnum" id="booksCount">0</div><div class="statnote">المشاريع المسجلة في حسابك</div></div>
     <div class="stat"><div class="stathead"><span>الوكلاء المحددون</span><span class="staticon">◈</span></div><div class="statnum" id="agentsCount">20</div><div class="statnote">أدوار مخططة — ليست تشغيلًا آلياً بعد</div></div>
@@ -67,15 +56,12 @@ const $=id=>document.getElementById(id);
 const agentOptions=[['CEO','الرئيس التنفيذي'],['COO','مدير العمليات'],['CFO','المدير المالي'],['PMO','مدير المشاريع'],['MARKET','محلل السوق'],['TRENDS','مستكشف الترندات'],['IDEAS','مولد الأفكار'],['DATA','محلل البيانات'],['WRITER','الكاتب'],['EDITOR','المحرر'],['PROOF','المدقق اللغوي'],['TRANSLATOR','المترجم'],['DESIGNER','المصمم'],['FORMATTER','منسق الكتب'],['PUBLISHER','مسؤول النشر الرقمي'],['MARKETING','مسؤول التسويق'],['SUPPORT','خدمة العملاء'],['FACTCHECK','مدقق الحقائق'],['LEGAL','مسؤول الامتثال'],['QA','ضمان الجودة']];
 let companyId=null;
 $('year').textContent=new Date().getFullYear();
-$('authForm').addEventListener('submit',async e=>{e.preventDefault();const submit=$('authSubmit'),msg=$('authMsg');submit.disabled=true;msg.textContent='جارٍ تسجيل الدخول...';try{const email=$('email').value.trim().toLowerCase(),password=$('password').value;if(!email||!password)throw new Error('أدخل البريد الإلكتروني وكلمة المرور.');const result=await db.auth.signInWithPassword({email,password});if(result.error)throw result.error;if(!result.data.user)throw new Error('لم يرجع نظام المصادقة بيانات المستخدم. حاول مجدداً.');await showApp(result.data.user);}catch(err){console.error('Authentication error:',err);msg.textContent='تعذر تسجيل الدخول: '+(err?.message||'خطأ غير معروف')+' — تحقق من البيانات والاتصال.';}finally{submit.disabled=false;}});
-async function showApp(user){$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userEmail').textContent=user?.email||'';await loadDashboard();}
+async function showApp(){await loadDashboard();}
 const statusLabel=s=>({idea:'فكرة',research:'بحث',planning:'تخطيط',writing:'كتابة',editing:'تحرير',design:'تصميم',review:'مراجعة',ready_for_approval:'بانتظار الموافقة',approved:'معتمد',published:'منشور',paused:'متوقف',planned:'مخطط',active:'نشط',pending:'قيد الانتظار',in_progress:'قيد التنفيذ',blocked:'متعثر',completed:'مكتمل',cancelled:'ملغاة',rejected:'مرفوض',changes_requested:'مطلوب تعديل'}[s]||s||'—');
 function escapeHtml(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 async function loadDashboard(){
- const {data:userData,error:userError}=await db.auth.getUser();
- if(userError||!userData.user){return;}
- const {data:company,error:companyError}=await db.from('company_profiles').select('id,company_name').eq('owner_id',userData.user.id).maybeSingle();
- if(companyError||!company){$('authMsg').textContent='تعذر تحميل ملف الشركة: '+(companyError?.message||'لم يتم العثور عليه');return;}
+ const {data:company,error:companyError}=await db.from('company_profiles').select('id,company_name').limit(1).maybeSingle();
+ if(companyError||!company){console.error('تعذر تحميل ملف الشركة:',companyError?.message||'لم يتم العثور عليه');return;}
  companyId=company.id;
  const [booksRes,agentsRes,stagesRes,approvalsRes,tasksRes]=await Promise.all([
   db.from('books').select('id,title,status,created_at').eq('company_id',companyId).order('created_at',{ascending:false}).limit(50),
@@ -87,7 +73,7 @@ async function loadDashboard(){
  if(booksRes.error) console.warn('books:',booksRes.error.message);
  const books=booksRes.data||[];
  $('booksCount').textContent=books.length;
- $('booksRows').innerHTML=books.length?books.map(b=>'<tr><td>'+escapeHtml(b.title||'كتاب دون عنوان')+'</td><td>'+escapeHtml(statusLabel(b.status))+'</td><td>'+new Date(b.created_at).toLocaleDateString('ar-DZ')+'</td><td><select class="agentPick" data-agent-choice="'+b.id+'">'+agentOptions.map(([code,name])=>'<option value="'+code+'">'+escapeHtml(name)+'</option>').join('')+'</select> <button class="miniBtn" data-run-book="'+b.id+'">تشغيل</button></td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد مشاريع بعد. ابدأ بإنشاء مشروعك الأول.</td></tr>';
+ $('booksRows').innerHTML=books.length?books.map(b=>'<tr><td>'+escapeHtml(b.title||'كتاب دون عنوان')+'</td><td>'+escapeHtml(statusLabel(b.status))+'</td><td>'+new Date(b.created_at).toLocaleDateString('ar-DZ')+'</td><td>عرض فقط</td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد مشاريع بعد.</td></tr>';
  const agents=agentsRes.data||[];
  $('agentsCount').textContent=agents.length;
  $('agentPreview').innerHTML=agents.length?agents.map(a=>'<div class="agent"><div class="agentico">◈</div><div><b>'+escapeHtml(a.agent_name||a.role_name)+'</b><small>'+escapeHtml(a.specialty||a.role_name||'دور إداري')+'</small></div><span class="pill">'+escapeHtml(statusLabel(a.status))+'</span></div>').join(''):'<div class="empty">لم تُسجّل أدوار الوكلاء لهذا الحساب بعد.</div>';
@@ -96,7 +82,7 @@ async function loadDashboard(){
  $('workflowRows').innerHTML=stages.length?stages.map(s=>'<tr><td>'+s.stage_number+'</td><td>'+escapeHtml(s.books?.title||'كتاب')+' — '+escapeHtml(s.title)+'</td><td>'+escapeHtml(statusLabel(s.status))+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">لم تُنشأ مراحل لهذا الحساب بعد.</td></tr>';
  const approvals=approvalsRes.data||[],pending=approvals.filter(a=>a.status==='pending').length;
  $('approvalsCount').textContent=pending;
- $('approvalRows').innerHTML=approvals.length?approvals.map(a=>'<tr><td>'+escapeHtml(a.approval_type)+'</td><td>'+escapeHtml(statusLabel(a.status))+'</td><td>'+new Date(a.created_at).toLocaleDateString('ar-DZ')+'</td><td>'+(a.status==='pending'?'<button class="miniBtn" data-approval="'+a.id+'" data-decision="approved">اعتماد</button><button class="miniBtn reject" data-approval="'+a.id+'" data-decision="rejected">رفض</button>':'—')+'</td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد موافقات مسجلة.</td></tr>';
+ $('approvalRows').innerHTML=approvals.length?approvals.map(a=>'<tr><td>'+escapeHtml(a.approval_type)+'</td><td>'+escapeHtml(statusLabel(a.status))+'</td><td>'+new Date(a.created_at).toLocaleDateString('ar-DZ')+'</td><td>عرض فقط</td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد موافقات مسجلة.</td></tr>';
  const tasks=tasksRes.data||[];
  $('taskRows').innerHTML=tasks.length?tasks.map(t=>'<tr><td>'+escapeHtml(t.task_name)+'</td><td>'+escapeHtml(statusLabel(t.status))+'</td><td>'+escapeHtml(t.description||'—')+'</td><td><details><summary>عرض</summary><pre>'+escapeHtml(t.result||'لا توجد نتيجة بعد')+'</pre></details></td></tr>').join(''):'<tr><td colspan="4" class="empty">لا توجد مهام مسجلة.</td></tr>';
  if(agentsRes.error) console.warn('agents:',agentsRes.error.message);
@@ -104,25 +90,6 @@ async function loadDashboard(){
  if(approvalsRes.error) console.warn('approvals:',approvalsRes.error.message);
  if(tasksRes.error) console.warn('tasks:',tasksRes.error.message);
 }
-$('approvalRows').addEventListener('click',async e=>{
- const btn=e.target.closest('button[data-approval]');if(!btn)return;
- const id=btn.dataset.approval,decision=btn.dataset.decision;
- if(!confirm(decision==='approved'?'هل تؤكد اعتماد هذه الموافقة؟ الاعتماد لا ينشر الكتاب تلقائياً.':'هل تؤكد رفض هذه الموافقة؟'))return;
- btn.disabled=true;
- const selected=(await db.from('approvals').select('id,book_id').eq('id',id).eq('company_id',companyId).single()).data;
- const {error}=await db.from('approvals').update({status:decision,decided_at:new Date().toISOString(),decision_note:decision==='approved'?'اعتماد بشري من لوحة القيادة':'رفض بشري من لوحة القيادة'}).eq('id',id).eq('company_id',companyId);
- if(error){alert('تعذر حفظ القرار: '+error.message);btn.disabled=false;return;}
- if(selected?.book_id){
-   await db.from('workflow_stages').update({status:decision==='approved'?'completed':'changes_requested'}).eq('company_id',companyId).eq('book_id',selected.book_id).eq('stage_number',15);
-   if(decision==='approved') await db.from('books').update({status:'approved'}).eq('id',selected.book_id).eq('company_id',companyId);
-   else await db.from('books').update({status:'paused'}).eq('id',selected.book_id).eq('company_id',companyId);
- }
- await loadDashboard();
-});
-$('newBook').onclick=async()=>{const title=prompt('أدخل عنوان مشروع الكتاب:');if(!title||!title.trim())return;const btn=$('newBook');btn.disabled=true;const {data,error}=await db.rpc('create_book_project',{p_title:title.trim()});btn.disabled=false;if(error){alert('تعذر إنشاء مشروع الكتاب ومراحله: '+error.message);return;}await loadDashboard();alert('تم حفظ مشروع الكتاب وإنشاء مراحله الـ17 بنجاح.');};
-$('booksRows').addEventListener('click',async e=>{const btn=e.target.closest('button[data-run-book]');if(!btn)return;const bookId=btn.dataset.runBook;const picker=document.querySelector('[data-agent-choice="'+bookId+'"]');const agentCode=picker?.value||'IDEAS';const input=prompt('اكتب المطلوب من الوكيل. ستُحفظ النتيجة كمسودة للمراجعة:','اقترح فكرة كتاب متكاملة مع عنوان جذاب، والجمهور المستهدف، والهدف، وفهرس من عشرة فصول.');if(!input||!input.trim())return;btn.disabled=true;btn.textContent='جارٍ التشغيل…';const {data,error}=await db.functions.invoke('run-agent',{body:{book_id:bookId,agent_code:agentCode,task_name:'مهمة '+(agentOptions.find(x=>x[0]===agentCode)?.[1]||agentCode),input:input.trim()}});btn.disabled=false;btn.textContent='تشغيل';if(error){alert('تعذر تشغيل الوكيل: '+error.message);return;}await loadDashboard();alert('اكتمل عمل '+data.agent+' وحُفظت النتيجة كمسودة في مهام التشغيل.');});
-$('logout').onclick=async()=>{await db.auth.signOut();companyId=null;$('appView').classList.add('hidden');$('authView').classList.remove('hidden');};
-db.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user);});
-db.auth.onAuthStateChange((_event,session)=>{if(session)showApp(session.user);});
+showApp();
 </script>
 </body></html>
